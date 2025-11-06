@@ -14,7 +14,14 @@ export default async function onMessageCreate(message: Message) {
 
   const user = await getOrCreateUser(message.author.id, message.guild.id)
 
-  const newBalance = config.balanceGainOnMessage(message.content.length)
+  const balanceFormula = config.balanceGainOnMessage.replace(
+    "%length%",
+    `${message.content.length}`
+  )
+
+  const balanceFunction = new Function(`return ${balanceFormula}`)
+
+  const newBalance = balanceFunction() as number
 
   await addBalance(user.userId, user.guildId, newBalance)
 

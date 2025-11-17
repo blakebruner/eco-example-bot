@@ -99,7 +99,7 @@ export async function transferMoney(
       await tx.insert(users).values({
         userId: toUserId,
         guildId,
-        balance: amount.toString()
+        balance: (amount + config.defaultBalance).toString()
       })
     } else {
       await tx.execute(sql`
